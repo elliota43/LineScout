@@ -15,8 +15,21 @@ enum Book: String, CaseIterable, Codable, Identifiable {
 }
 
 struct Moneyline: Hashable, Codable { let home: Odds; let away: Odds }
-struct Spread: Hashable, Codable { let home: (line: Double, odds: Odds); let away: (line: Double, odds: Odds) }
-struct Total: Hashable, Codable { let over: (line: Double, odds: Odds); let under: (line: Double, odds: Odds) }
+
+struct LineOdds: Hashable, Codable {
+    let line: Double
+    let odds: Odds
+}
+
+struct Spread: Hashable, Codable { 
+    let home: LineOdds
+    let away: LineOdds
+}
+
+struct Total: Hashable, Codable { 
+    let over: LineOdds
+    let under: LineOdds
+}
 
 struct Quote: Hashable, Codable, Identifiable {
     var id: String { book.rawValue + "_" + market.rawValue }

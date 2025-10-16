@@ -58,7 +58,8 @@ struct GameDetailView: View {
                     }
                     
                     // Best lines summary
-                    if let (homeQuote, awayQuote) = BestLinePicker.bestMoneyLine(for: game) {
+                    let (homeQuote, awayQuote) = BestLinePicker.bestMoneyLine(for: game)
+                    if homeQuote != nil || awayQuote != nil {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Best Lines")
                                 .font(.headline)

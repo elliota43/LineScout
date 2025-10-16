@@ -176,7 +176,8 @@ struct GameRowView: View {
             }
             
             // Best lines
-            if let (homeQuote, awayQuote) = BestLinePicker.bestMoneyLine(for: game) {
+            let (homeQuote, awayQuote) = BestLinePicker.bestMoneyLine(for: game)
+            if homeQuote != nil || awayQuote != nil {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Best Lines")
