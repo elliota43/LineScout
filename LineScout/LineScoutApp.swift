@@ -6,9 +6,11 @@
 //
 
 import SwiftUI
+import BackgroundTasks
 
 @main
 struct LineScoutApp: App {
+    
     var body: some Scene {
         WindowGroup {
             ContentView()

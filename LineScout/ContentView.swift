@@ -8,14 +8,34 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var compareVM = CompareVM(repo: OddsRepository(provider: MockOddsProvider.shared))
+    @StateObject private var arbitrageVM = ArbitrageVM()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            CompareView()
+                .environmentObject(compareVM)
+                .tabItem {
+                    Image(systemName: "chart.bar.xaxis")
+                    Text("Compare")
+                }
+            
+            ArbitrageView()
+                .environmentObject(arbitrageVM)
+                .environmentObject(compareVM)
+                .tabItem {
+                    Image(systemName: "dollarsign.circle")
+                    Text("Arbitrage")
+                }
+            
+            SettingsView()
+                .environmentObject(arbitrageVM)
+                .tabItem {
+                    Image(systemName: "gear")
+                    Text("Settings")
+                }
         }
-        .padding()
+        .accentColor(.blue)
     }
 }
 
